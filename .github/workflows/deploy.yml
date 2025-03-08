@@ -1,0 +1,117 @@
+name: Deploy to Namecheap
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        
+    - name: Install dependencies and build
+      run: |
+        export NODE_OPTIONS="--max_old_space_size=4096"
+        npm ci
+        npm run build
+        
+    - name: Prepare deployment
+      run: |
+        mkdir -p deploy
+        
+        # Copy necessary files
+        cp -r .next deploy/
+        cp -r public deploy/
+        cp -r src deploy/
+        cp package.json package-lock.json next.config.ts tsconfig.json deploy/
+        
+        # Create server.js for Passenger
+        cat << 'EOF' > deploy/server.js
+        const { createServer } = require('http')
+        const { parse } = require('url')
+        const next = require('next')
+        
+        const dev = process.env.NODE_ENV !== 'production'
+        const app = next({ dev })
+        const handle = app.getRequestHandler()
+        
+        app.prepare().then(() => {
+          createServer((req, res) => {
+            const parsedUrl = parse(req.url, true)
+            handle(req, res, parsedUrl)
+          }).listen(3000, (err) => {
+            if (err) throw err
+            console.log('> Ready on http://localhost:3000')
+          })
+        })
+        EOF
+        
+        # Create .htaccess for Passenger configuration
+        cat << 'EOF' > deploy/.htaccess
+        # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+        PassengerAppRoot "/home/fatema/public_html/portfolio"
+        PassengerBaseURI "/"
+        PassengerNodejs "/home/fatema/nodevenv/public_html/portfolio/20/bin/node"
+        PassengerAppType node
+        PassengerStartupFile server.js
+        # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
+        EOF
+        
+        cd deploy
+        zip -r ../deploy.zip .
+        cd ..
+        
+    - name: Deploy to Namecheap
+      run: |
+        # Setup SSH
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+        chmod 600 ~/.ssh/deploy_key
+        ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+        
+        # Upload deployment package
+        scp -P ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key deploy.zip ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/fatema/public_html/portfolio/
+        
+        # Execute deployment commands
+        ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'ENDSSH'
+          cd /home/fatema/public_html/portfolio || exit 1
+          echo "Current directory: $(pwd)"
+          
+          # Backup node_modules and remove other files
+          if [ -d node_modules ]; then
+            mv node_modules ../node_modules_backup
+          fi
+          
+          # Clean directory
+          find . -mindepth 1 -delete
+          
+          # Extract new files
+          unzip -o deploy.zip
+          rm deploy.zip
+          
+          # Restore node_modules if backup exists
+          if [ -d ../node_modules_backup ]; then
+            mv ../node_modules_backup node_modules
+          fi
+          
+          # Install dependencies if needed
+          if [ ! -d node_modules ]; then
+            npm ci --production
+          fi
+          
+          # Set permissions
+          chmod 755 .
+          chmod 644 .htaccess
+          chmod -R 755 .next public src
+          
+          echo "Deployment completed successfully!"
+          exit
+        ENDSSH
