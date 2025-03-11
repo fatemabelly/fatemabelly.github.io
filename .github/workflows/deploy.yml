@@ -147,10 +147,6 @@ jobs:
           echo "Deployment completed. Files in directory:"
           ls -la
           
-          # Run environment check
-          echo "Environment check:"
-          node check-env.js
-          
           exit
         ENDSSH
         
