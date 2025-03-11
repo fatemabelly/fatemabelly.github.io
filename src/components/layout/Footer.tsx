@@ -1,5 +1,4 @@
 // src/components/layout/Footer.tsx
-import Link from 'next/link';
 import { FiMail } from 'react-icons/fi';
 import { FaLinkedin } from 'react-icons/fa';
 

@@ -33,7 +33,7 @@ jobs:
         cp -r src deploy/
         cp package.json package-lock.json next.config.ts tsconfig.json deploy/
         
-        # Create server.js for Passenger
+        # Create server.js
         cat << 'EOF' > deploy/server.js
         const { createServer } = require('http')
         const { parse } = require('url')
@@ -54,22 +54,37 @@ jobs:
         })
         EOF
         
-        # Create .htaccess for Passenger configuration
+        # Create .env file for environment variables
+        cat << 'EOF' > deploy/.env
+        NODE_ENV=production
+        PORT=3000
+        EOF
+        
+        # Create check-env script for troubleshooting
+        cat << 'EOF' > deploy/check-env.js
+        console.log('Node.js Version:', process.version);
+        console.log('Environment:', process.env.NODE_ENV);
+        console.log('Port:', process.env.PORT);
+        console.log('Working Directory:', process.cwd());
+        console.log('Files in directory:', require('fs').readdirSync('.'));
+        EOF
+        
+        # Create .htaccess
         cat << 'EOF' > deploy/.htaccess
         # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
-        PassengerAppRoot "/home/fatema/public_html/portfolio"
+        PassengerAppRoot "/home/ashfrewu/fatemabelly.me"
         PassengerBaseURI "/"
-        PassengerNodejs "/home/fatema/nodevenv/public_html/portfolio/20/bin/node"
+        PassengerNodejs "/home/ashfrewu/nodevenv/fatemabelly.me/20/bin/node"
         PassengerAppType node
         PassengerStartupFile server.js
         # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
         EOF
         
         cd deploy
-        zip -r ../deploy.zip .
+        zip -r ../fatema-portfolio.zip .
         cd ..
         
-    - name: Deploy to Namecheap
+    - name: Setup SSH and deploy
       run: |
         # Setup SSH
         mkdir -p ~/.ssh
@@ -77,41 +92,66 @@ jobs:
         chmod 600 ~/.ssh/deploy_key
         ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
         
-        # Upload deployment package
-        scp -P ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key deploy.zip ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/fatema/public_html/portfolio/
+        # Upload file
+        echo "Uploading fatema-portfolio.zip..."
+        scp -P ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key fatema-portfolio.zip ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/ashfrewu/fatemabelly.me/
         
         # Execute deployment commands
         ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'ENDSSH'
-          cd /home/fatema/public_html/portfolio || exit 1
+          cd /home/ashfrewu/fatemabelly.me || exit 1
           echo "Current directory: $(pwd)"
           
-          # Backup node_modules and remove other files
-          if [ -d node_modules ]; then
-            mv node_modules ../node_modules_backup
+          # Verify zip exists
+          if [ ! -f fatema-portfolio.zip ]; then
+            echo "fatema-portfolio.zip not found!"
+            exit 1
           fi
           
-          # Clean directory
-          find . -mindepth 1 -delete
+          # Create backup directory
+          mkdir -p ../backup/$(date +%Y%m%d)
+          
+          # Backup important files before cleaning
+          if [ -d node_modules ]; then
+            echo "Backing up node_modules..."
+            mv node_modules ../backup/node_modules
+          fi
+          
+          # Keep important files and remove everything else
+          find . -mindepth 1 ! -name 'fatema-portfolio.zip' ! -name 'logs' -exec rm -rf {} +
           
           # Extract new files
-          unzip -o deploy.zip
-          rm deploy.zip
+          echo "Extracting new files..."
+          unzip -o fatema-portfolio.zip
+          rm fatema-portfolio.zip
           
           # Restore node_modules if backup exists
-          if [ -d ../node_modules_backup ]; then
-            mv ../node_modules_backup node_modules
-          fi
-          
-          # Install dependencies if needed
-          if [ ! -d node_modules ]; then
+          if [ -d ../backup/node_modules ]; then
+            echo "Restoring node_modules..."
+            mv ../backup/node_modules ./
+          else
+            echo "Installing production dependencies..."
             npm ci --production
           fi
           
-          # Set permissions
+          # Set correct permissions
+          echo "Setting permissions..."
           chmod 755 .
           chmod 644 .htaccess
-          chmod -R 755 .next public src
+          find . -type d -exec chmod 755 {} \;
+          find . -type f -exec chmod 644 {} \;
           
-          echo "Deployment completed successfully!"
+          # Create tmp directory for Passenger restart
+          mkdir -p tmp
+          touch tmp/restart.txt
+          
+          echo "Deployment completed. Files in directory:"
+          ls -la
+          
+          # Run environment check
+          echo "Environment check:"
+          node check-env.js
+          
           exit
         ENDSSH
+        
+        echo "Deployment completed successfully!"
