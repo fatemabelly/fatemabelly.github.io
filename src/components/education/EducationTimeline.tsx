@@ -3,7 +3,7 @@
 
 import { motion } from 'framer-motion';
 import React from 'react';
-import { FaGraduationCap, FaChalkboardTeacher, FaUserAstronaut } from 'react-icons/fa';
+import { FaGraduationCap, FaChalkboardTeacher } from 'react-icons/fa';
 
 // Timeline data based on Fatema's resume
 const timelineData = [
