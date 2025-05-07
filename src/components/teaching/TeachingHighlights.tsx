@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { 
   FaRocket,
   FaSatellite,
@@ -15,32 +16,38 @@ const highlights = [
   {
     icon: FaRocket,
     title: 'Space Missions',
-    description: 'Program Leader for immersive space mission simulations at Challenger STEM Learning Center'
+    description: 'Program Leader for immersive space mission simulations at Challenger STEM Learning Center',
+    image: '/images/logos/UTC.jpg'
   },
   {
     icon: FaStar,
     title: 'Stellar Exploration',
-    description: 'Teaching students about stars, galaxies, and cosmic phenomena through interactive sessions'
+    description: 'Teaching students about stars, galaxies, and cosmic phenomena through interactive sessions',
+    image: '/images/logos/UTC.jpg'
   },
   {
     icon: FaRobot,
     title: 'Robotics Programming',
-    description: 'Instructing KaiBot programming with interactive problem-solving methods'
+    description: 'Instructing KaiBot programming with interactive problem-solving methods',
+    image: '/images/logos/UTC.jpg'
   },
   {
     icon: FaGlobe, // Changed from FaPlanet to FaGlobe
     title: 'Planetary Science',
-    description: 'Creating engaging curriculum about our solar system and exoplanets'
+    description: 'Creating engaging curriculum about our solar system and exoplanets',
+    image: '/images/logos/UTC.jpg'
   },
   {
     icon: FaAtom,
     title: 'Physics Education',
-    description: 'Teaching physics concepts through hands-on experiments and theoretical instruction'
+    description: 'Teaching physics concepts through hands-on experiments and theoretical instruction',
+    image: '/images/logos/UTC.jpg'
   },
   {
     icon: FaSatellite,
     title: 'Educational Technology',
-    description: 'Implementing innovative technologies for effective STEM classroom management'
+    description: 'Implementing innovative technologies for effective STEM classroom management',
+    image: '/images/logos/UTC.jpg'
   }
 ];
 
@@ -72,20 +79,33 @@ export default function TeachingHighlights() {
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
             whileHover={{ scale: 1.03, y: -5 }}
-            className="cosmic-card group"
+            className="cosmic-card group overflow-hidden"
           >
-            <div className="relative z-10">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 rounded-full bg-teaching-primary/10 dark:bg-teaching-primary/20 flex items-center justify-center mr-4 group-hover:bg-teaching-primary/20 dark:group-hover:bg-teaching-primary/30 transition-colors duration-300">
-                  <item.icon className="w-6 h-6 text-teaching-primary dark:text-teaching-secondary" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-teaching-primary dark:group-hover:text-teaching-secondary transition-colors duration-300">
-                  {item.title}
-                </h3>
+            <div className="relative z-10 flex flex-col h-full">
+              <div className="relative w-full h-48 mb-4">
+                <Image 
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
+                  style={{ width: '100%', height: '100%' }}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
               </div>
-              <p className="text-gray-600 dark:text-gray-300">
-                {item.description}
-              </p>
+              
+              <div className="px-4 pb-4">
+                <div className="flex items-center mb-4">
+                  <div className="w-12 h-12 rounded-full bg-teaching-primary/10 dark:bg-teaching-primary/20 flex items-center justify-center mr-4 group-hover:bg-teaching-primary/20 dark:group-hover:bg-teaching-primary/30 transition-colors duration-300">
+                    <item.icon className="w-6 h-6 text-teaching-primary dark:text-teaching-secondary" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-teaching-primary dark:group-hover:text-teaching-secondary transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {item.description}
+                </p>
+              </div>
             </div>
             
             {/* Background glow effect - visible in dark mode */}
