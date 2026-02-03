@@ -1,7 +1,6 @@
 // src/components/home/ProjectsSection.tsx
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface Project {
@@ -58,12 +57,6 @@ const projects: Project[] = [
 ];
 
 export default function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<string | null>(null);
-
-  const handleTileClick = (projectId: string) => {
-    setSelectedProject(selectedProject === projectId ? null : projectId);
-  };
-
   return (
     <div id="projects" className="py-12">
       <motion.div
@@ -91,8 +84,7 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-105 cursor-pointer"
-            onClick={() => handleTileClick(project.id)}
+            className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-105"
           >
             <div className="h-48 relative">
               <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-blue-600 flex items-center justify-center">
@@ -109,48 +101,10 @@ export default function ProjectsSection() {
               <p className="mt-2 text-gray-500 dark:text-gray-300">
                 {project.description}
               </p>
-              <div className="mt-4 flex items-center text-sm text-indigo-500">
-                <span>Explore project</span>
-                <svg className="ml-2 w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                </svg>
-              </div>
             </div>
           </motion.div>
         ))}
       </div>
-      
-      {/* Project Detail Modal */}
-      {selectedProject && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {projects.find(p => p.id === selectedProject)?.title}
-                </h2>
-                <button 
-                  onClick={() => setSelectedProject(null)}
-                  className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-              
-              <div className="mt-4">
-                <p className="text-gray-600 dark:text-gray-300">
-                  {projects.find(p => p.id === selectedProject)?.description}
-                </p>
-                <p className="mt-4 text-gray-500 italic">
-                  Detailed content for this project will be implemented soon.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
