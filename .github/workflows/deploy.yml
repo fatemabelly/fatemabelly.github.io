@@ -30,7 +30,6 @@ jobs:
         # Copy necessary files
         cp -r .next deploy/
         cp -r public deploy/
-        cp -r src deploy/
         cp package.json package-lock.json next.config.ts tsconfig.json deploy/
         
         # Create server.js
@@ -39,34 +38,19 @@ jobs:
         const { parse } = require('url')
         const next = require('next')
         
-        const dev = process.env.NODE_ENV !== 'production'
-        const app = next({ dev })
+        const app = next({ dev: false })
         const handle = app.getRequestHandler()
+        const port = parseInt(process.env.PORT || '3000', 10)
         
         app.prepare().then(() => {
           createServer((req, res) => {
             const parsedUrl = parse(req.url, true)
             handle(req, res, parsedUrl)
-          }).listen(3000, (err) => {
+          }).listen(port, (err) => {
             if (err) throw err
-            console.log('> Ready on http://localhost:3000')
+            console.log(`> Ready on port ${port}`)
           })
         })
-        EOF
-        
-        # Create .env file for environment variables
-        cat << 'EOF' > deploy/.env
-        NODE_ENV=production
-        PORT=3000
-        EOF
-        
-        # Create check-env script for troubleshooting
-        cat << 'EOF' > deploy/check-env.js
-        console.log('Node.js Version:', process.version);
-        console.log('Environment:', process.env.NODE_ENV);
-        console.log('Port:', process.env.PORT);
-        console.log('Working Directory:', process.cwd());
-        console.log('Files in directory:', require('fs').readdirSync('.'));
         EOF
         
         # Create .htaccess
@@ -77,11 +61,12 @@ jobs:
         PassengerNodejs "/home/ashfrewu/nodevenv/fatemabelly.me/20/bin/node"
         PassengerAppType node
         PassengerStartupFile server.js
+        PassengerEnvVar NODE_ENV production
         # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
         EOF
         
         cd deploy
-        zip -r ../fatema-portfolio.zip .
+        zip -r ../deploy.zip .
         cd ..
         
     - name: Setup SSH and deploy
@@ -90,59 +75,71 @@ jobs:
         mkdir -p ~/.ssh
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
         chmod 600 ~/.ssh/deploy_key
-        ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+        
+        # Build known_hosts for the exact host:port pair
+        touch ~/.ssh/known_hosts
+        chmod 600 ~/.ssh/known_hosts
+
+        # Prefer pinned known_hosts from secret when provided
+        if [ -n "${{ secrets.SSH_KNOWN_HOSTS }}" ]; then
+          printf "%s\n" "${{ secrets.SSH_KNOWN_HOSTS }}" | tr -d '\r' > ~/.ssh/known_hosts
+        fi
+
+        # Optional strict pinning by host fingerprint
+        if [ -n "${{ secrets.SSH_HOST_FINGERPRINT }}" ]; then
+          tmpfile="$(mktemp)"
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" > "$tmpfile" 2>/dev/null
+          if ssh-keygen -lf "$tmpfile" | awk '{print $2}' | grep -Fx "${{ secrets.SSH_HOST_FINGERPRINT }}" >/dev/null; then
+            mv "$tmpfile" ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+          else
+            echo "Scanned host key fingerprint mismatch."
+            ssh-keygen -lf "$tmpfile" || true
+            rm -f "$tmpfile"
+            exit 1
+          fi
+        elif [ -z "${{ secrets.SSH_KNOWN_HOSTS }}" ]; then
+          # Fallback: no pinned host key provided, discover host key for current host/port
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" > ~/.ssh/known_hosts 2>/dev/null
+          chmod 600 ~/.ssh/known_hosts
+        fi
+
+        SSH_OPTS=(
+          -o StrictHostKeyChecking=yes
+          -o "UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          -o IdentitiesOnly=yes
+        )
         
         # Upload file
-        echo "Uploading fatema-portfolio.zip..."
-        scp -P ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key fatema-portfolio.zip ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/ashfrewu/fatemabelly.me/
+        echo "Uploading deploy.zip..."
+        scp "${SSH_OPTS[@]}" -P ${{ secrets.SSH_PORT }} -i "$HOME/.ssh/deploy_key" deploy.zip ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/ashfrewu/fatemabelly.me/
         
         # Execute deployment commands
-        ssh -p ${{ secrets.SSH_PORT }} -i ~/.ssh/deploy_key ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'ENDSSH'
+        ssh "${SSH_OPTS[@]}" -p ${{ secrets.SSH_PORT }} -i "$HOME/.ssh/deploy_key" ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'ENDSSH'
           cd /home/ashfrewu/fatemabelly.me || exit 1
           echo "Current directory: $(pwd)"
           
-          # Verify zip exists
-          if [ ! -f fatema-portfolio.zip ]; then
-            echo "fatema-portfolio.zip not found!"
+          # Verify deploy.zip exists
+          if [ ! -f deploy.zip ]; then
+            echo "deploy.zip not found!"
             exit 1
           fi
           
-          # Create backup directory
-          mkdir -p ../backup/$(date +%Y%m%d)
-          
-          # Backup important files before cleaning
-          if [ -d node_modules ]; then
-            echo "Backing up node_modules..."
-            mv node_modules ../backup/node_modules
-          fi
-          
-          # Keep important files and remove everything else
-          find . -mindepth 1 ! -name 'fatema-portfolio.zip' ! -name 'logs' -exec rm -rf {} +
+          # Remove old deployment content
+          find . -mindepth 1 ! -name 'deploy.zip' -exec rm -rf {} +
           
           # Extract new files
-          echo "Extracting new files..."
-          unzip -o fatema-portfolio.zip
-          rm fatema-portfolio.zip
-          
-          # Restore node_modules if backup exists
-          if [ -d ../backup/node_modules ]; then
-            echo "Restoring node_modules..."
-            mv ../backup/node_modules ./
-          else
-            echo "Installing production dependencies..."
-            npm ci --production
-          fi
+          unzip -o deploy.zip
+          rm deploy.zip
+
+          # Install production dependencies cleanly
+          export NODE_ENV=production
+          npm ci --omit=dev
           
           # Set correct permissions
-          echo "Setting permissions..."
           chmod 755 .
           chmod 644 .htaccess
-          find . -type d -exec chmod 755 {} \;
-          find . -type f -exec chmod 644 {} \;
-          
-          # Create tmp directory for Passenger restart
-          mkdir -p tmp
-          touch tmp/restart.txt
+          chmod -R 755 .next public
           
           echo "Deployment completed. Files in directory:"
           ls -la
