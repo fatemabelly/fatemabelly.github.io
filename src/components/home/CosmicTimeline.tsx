@@ -40,10 +40,10 @@ const timelineData = [
     category: 'education'
   },
   {
-    year: '2025-Present',
+    year: 'Jan 2025 - Sep 2025',
     title: 'Vice President',
     organization: 'Royal Bengal Student Association, UTC',
-    description: 'Leading initiatives for Bangladeshi students\' welfare and cultural integration',
+    description: 'Led initiatives for Bangladeshi students\' welfare and cultural integration',
     icon: FaUserAstronaut,
     category: 'leadership'
   },
