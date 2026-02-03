@@ -1,18 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { FiSun, FiMoon, FiMail } from 'react-icons/fi';
 import { FaChalkboardTeacher, FaRocket, FaLinkedin, FaLaptopCode, FaBriefcase } from 'react-icons/fa';
 import { useTheme } from 'next-themes';
 
 const navigation = [
-  { name: 'Home', href: '/#home', icon: FaRocket },
-  { name: 'Experience', href: '/#experience', icon: FaBriefcase },
-  { name: 'Teaching', href: '/#teaching', icon: FaChalkboardTeacher },
-  { name: 'Projects', href: '/#projects', icon: FaRocket },
-  { name: 'Skills', href: '/#skills', icon: FaLaptopCode },
+  { name: 'Home', href: '#home', icon: FaRocket },
+  { name: 'Experience', href: '#experience', icon: FaBriefcase },
+  { name: 'Teaching', href: '#teaching', icon: FaChalkboardTeacher },
+  { name: 'Projects', href: '#projects', icon: FaRocket },
+  { name: 'Skills', href: '#skills', icon: FaLaptopCode },
 ];
 
 const socialLinks = [
@@ -30,21 +29,54 @@ const socialLinks = [
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState('home');
   const [mounted, setMounted] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const handleScroll = useCallback(() => {
+    setIsScrolled(window.scrollY > 10);
+    
+    // Determine active section based on scroll position
+    const sections = navigation.map(item => item.href.replace('#', ''));
+    const scrollPosition = window.scrollY + 100; // Offset for header height
+    
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const section = document.getElementById(sections[i]);
+      if (section && section.offsetTop <= scrollPosition) {
+        setActiveSection(sections[i]);
+        break;
+      }
+    }
+  }, []);
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    
+    if (element) {
+      const headerOffset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+      
+      setActiveSection(targetId);
+      setIsMobileMenuOpen(false);
+    }
+  };
+
   useEffect(() => {
     setMounted(true);
+    handleScroll(); // Set initial active section
     
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [handleScroll]);
 
   const toggleTheme = () => {
     const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
@@ -96,20 +128,23 @@ export default function Header() {
           <div className="hidden sm:flex sm:items-center sm:space-x-4">
             {navigation.map((item) => {
               const Icon = item.icon;
+              const sectionId = item.href.replace('#', '');
+              const isActive = activeSection === sectionId;
               return (
-                <Link
+                <a
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-all duration-300 flex items-center space-x-1 
+                  onClick={(e) => scrollToSection(e, item.href)}
+                  className={`px-3 py-2 text-sm font-medium rounded-md transition-all duration-300 flex items-center space-x-1 cursor-pointer
                   ${
-                    pathname === item.href
+                    isActive
                       ? 'bg-gradient-to-r from-teaching-primary to-teaching-secondary text-white dark:text-white'
                       : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-space-darker/50'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{item.name}</span>
-                </Link>
+                </a>
               );
             })}
             
@@ -169,20 +204,22 @@ export default function Header() {
             <div className="space-y-1 pb-3 pt-2">
               {navigation.map((item) => {
                 const Icon = item.icon;
+                const sectionId = item.href.replace('#', '');
+                const isActive = activeSection === sectionId;
                 return (
-                  <Link
+                  <a
                     key={item.name}
                     href={item.href}
-                    className={`flex items-center space-x-2 px-3 py-2 text-base font-medium rounded-md transition-colors duration-300 ${
-                      pathname === item.href
+                    onClick={(e) => scrollToSection(e, item.href)}
+                    className={`flex items-center space-x-2 px-3 py-2 text-base font-medium rounded-md transition-colors duration-300 cursor-pointer ${
+                      isActive
                         ? 'bg-gradient-to-r from-teaching-primary to-teaching-secondary text-white'
                         : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-space-darker/50'
                     }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Icon className="w-5 h-5" />
                     <span>{item.name}</span>
-                  </Link>
+                  </a>
                 );
               })}
             </div>
