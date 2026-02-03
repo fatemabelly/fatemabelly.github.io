@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 interface Project {
   id: string;
@@ -9,6 +10,7 @@ interface Project {
   description: string;
   imageUrl: string;
   category: 'educational' | 'volunteering' | 'simulation' | 'research';
+  imagePosition?: string;
 }
 
 const projects: Project[] = [
@@ -16,43 +18,44 @@ const projects: Project[] = [
     id: 'cheps-research',
     title: 'STEM Education Research',
     description: 'Research on STEM teaching methodologies and student engagement at CHEPS, University of Tennessee Chattanooga.',
-    imageUrl: '/images/projects/research.jpg',
+    imageUrl: '/images/photos/steamagination.jpeg',
     category: 'research'
   },
   {
     id: 'kaibot',
     title: 'Robotics Volunteer Project',
     description: 'Teaching students programming and logic concepts using Kaibot.',
-    imageUrl: '/images/projects/robotics.jpg',
+    imageUrl: '/images/photos/robotics_programming_kaibot.jpg',
     category: 'educational'
   },
   {
     id: 'eweek',
     title: 'CECS E-Week UTC Challenger',
     description: 'Showcasing CECS E-Week table hosting for UTC Challenger center.',
-    imageUrl: '/images/projects/challenger.jpg',
+    imageUrl: '/images/photos/challenger_front.jpeg',
     category: 'volunteering'
   },
   {
     id: 'moon-phases',
     title: 'Moon Phases Simulation',
     description: 'Interactive simulation showing different moon phases and positions.',
-    imageUrl: '/images/projects/moon.jpg',
+    imageUrl: '/images/photos/program_lead_challenger.jpeg',
     category: 'simulation'
   },
   {
     id: 'rocket-propulsion',
     title: 'Rocket Propulsion',
     description: 'Explore the physics behind rocket propulsion with this interactive simulation.',
-    imageUrl: '/images/projects/rocket.jpg',
+    imageUrl: '/images/photos/rockets_to_launch.jpeg',
     category: 'simulation'
   },
   {
     id: 'constellations',
     title: 'Constellation Explorer',
     description: 'Discover different constellations and their stories across the night sky.',
-    imageUrl: '/images/projects/constellation.jpg',
-    category: 'simulation'
+    imageUrl: '/images/photos/rocketry_challenger.jpeg',
+    category: 'simulation',
+    imagePosition: 'top'
   }
 ];
 
@@ -84,12 +87,18 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-105"
+            className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-105 group"
           >
-            <div className="h-48 relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-blue-600 flex items-center justify-center">
-                <span className="text-2xl text-white">{project.title.charAt(0)}</span>
-              </div>
+            <div className="h-48 relative overflow-hidden">
+              <Image
+                src={project.imageUrl}
+                alt={project.title}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                style={{ objectPosition: project.imagePosition || 'center' }}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             </div>
             <div className="p-6">
               <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">

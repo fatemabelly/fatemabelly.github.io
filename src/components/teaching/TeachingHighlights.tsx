@@ -18,44 +18,44 @@ const highlights = [
     icon: FaChalkboardTeacher,
     title: 'Student Teacher - Normal Park',
     description: 'Teaching Middle and High School Science at Normal Park Museum Magnet School with focus on curriculum implementation and lesson planning',
-    image: '/images/logos/UTC.jpg',
+    image: '/images/photos/steamagination_3.jpeg',
     featured: true
   },
   {
     icon: FaRocket,
     title: 'Space Missions',
     description: 'Program Leader for immersive space mission simulations at Challenger STEM Learning Center',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/space_mission_program_lead.jpeg'
   },
   {
     icon: FaStar,
     title: 'Stellar Exploration',
     description: 'Teaching students about stars, galaxies, and cosmic phenomena through interactive sessions',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/Program_leading_challenger.jpeg'
   },
   {
     icon: FaRobot,
     title: 'Robotics Programming',
     description: 'Instructing KaiBot programming with interactive problem-solving methods',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/robotics_programming_kaibot.jpg'
   },
   {
     icon: FaGlobe, // Changed from FaPlanet to FaGlobe
     title: 'Planetary Science',
     description: 'Creating engaging curriculum about our solar system and exoplanets',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/steamagination_2.jpeg'
   },
   {
     icon: FaAtom,
     title: 'Physics Education',
     description: 'Teaching physics concepts through hands-on experiments and theoretical instruction',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/steamagination_4.jpeg'
   },
   {
     icon: FaSatellite,
     title: 'Educational Technology',
     description: 'Implementing innovative technologies for effective STEM classroom management',
-    image: '/images/logos/UTC.jpg'
+    image: '/images/photos/program_lead_2.jpeg'
   }
 ];
 

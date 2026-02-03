@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiSun, FiMoon, FiMail } from 'react-icons/fi';
-import { FaGraduationCap, FaChalkboardTeacher, FaRocket, FaLinkedin, FaLaptopCode, FaBriefcase } from 'react-icons/fa';
+import { FaChalkboardTeacher, FaRocket, FaLinkedin, FaLaptopCode, FaBriefcase } from 'react-icons/fa';
 import { useTheme } from 'next-themes';
 
 const navigation = [
