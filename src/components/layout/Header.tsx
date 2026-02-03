@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiSun, FiMoon, FiMail } from 'react-icons/fi';
-import { FaGraduationCap, FaChalkboardTeacher, FaRocket, FaLinkedin } from 'react-icons/fa';
+import { FaGraduationCap, FaChalkboardTeacher, FaRocket, FaLinkedin, FaLaptopCode } from 'react-icons/fa';
 import { useTheme } from 'next-themes';
 
 const navigation = [
@@ -12,6 +12,7 @@ const navigation = [
   { name: 'Teaching', href: '/teaching', icon: FaChalkboardTeacher },
   { name: 'Education', href: '/education', icon: FaGraduationCap },
   { name: 'Projects', href: '/projects', icon: FaRocket },
+  { name: 'Skills', href: '/#skills', icon: FaLaptopCode },
 ];
 
 const socialLinks = [
