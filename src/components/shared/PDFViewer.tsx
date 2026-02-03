@@ -55,7 +55,7 @@ export default function PDFViewer({ isOpen, onClose }: PDFViewerProps) {
                 </div>
                 <div className="mt-2 h-[70vh]">
                   <iframe
-                    src="/Fatema_Resume_2025.pdf"
+                    src="/Fatema_Resume_2026.pdf"
                     className="w-full h-full"
                     title="Fatema Akter Belly's Resume"
                   />
