@@ -149,7 +149,7 @@ export default function HeroSection() {
             <Link href="#skills" className="cosmic-button bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full">
               View My Skills
             </Link>
-            <Link href="/projects" className="px-6 py-2 rounded-full bg-transparent border border-purple-500 dark:border-purple-400 text-purple-600 dark:text-purple-300 font-medium hover:bg-purple-50 dark:hover:bg-space-darker/30 transition-all duration-300">
+            <Link href="#projects" className="px-6 py-2 rounded-full bg-transparent border border-purple-500 dark:border-purple-400 text-purple-600 dark:text-purple-300 font-medium hover:bg-purple-50 dark:hover:bg-space-darker/30 transition-all duration-300">
               Explore My Work
             </Link>
           </motion.div>
