@@ -11,7 +11,6 @@ const navigation = [
   { name: 'Home', href: '/#home', icon: FaRocket },
   { name: 'Experience', href: '/#experience', icon: FaBriefcase },
   { name: 'Teaching', href: '/#teaching', icon: FaChalkboardTeacher },
-  { name: 'Education', href: '/#education', icon: FaGraduationCap },
   { name: 'Projects', href: '/#projects', icon: FaRocket },
   { name: 'Skills', href: '/#skills', icon: FaLaptopCode },
 ];

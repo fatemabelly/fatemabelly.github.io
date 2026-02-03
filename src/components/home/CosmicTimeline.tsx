@@ -73,7 +73,27 @@ const timelineData = [
   }
 ];
 
+// Helper to determine position in spiral layout
+// Pattern: Row 0: left-to-right (0,1), Row 1: right-to-left (3,2), Row 2: left-to-right (4,5), etc.
+const getGridPosition = (index: number) => {
+  const row = Math.floor(index / 2);
+  const isEvenRow = row % 2 === 0;
+  const posInRow = index % 2;
+  
+  // For even rows (0, 2, 4...): left to right
+  // For odd rows (1, 3, 5...): right to left
+  const col = isEvenRow ? posInRow : (1 - posInRow);
+  
+  return { row, col, isEvenRow };
+};
+
 export default function CosmicTimeline() {
+  // Group items into rows of 2
+  const rows: typeof timelineData[] = [];
+  for (let i = 0; i < timelineData.length; i += 2) {
+    rows.push(timelineData.slice(i, i + 2));
+  }
+
   return (
     <div className="py-12">
       <motion.div
@@ -91,56 +111,70 @@ export default function CosmicTimeline() {
         </p>
       </motion.div>
 
-      {/* Timeline with "cosmic" style */}
-      <div className="relative max-w-4xl mx-auto">
-        {/* Central timeline line with "cosmic" style */}
-        <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-teaching-primary via-teaching-secondary to-teaching-accent opacity-50"></div>
-        
-        {/* Timeline entries */}
-        {timelineData.map((item, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            className={`relative flex items-center mb-12 ${
-              index % 2 === 0 ? 'flex-row-reverse' : 'flex-row'
-            }`}
-          >
-            {/* Timeline center node */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-white dark:bg-space-dark border-4 border-teaching-primary dark:border-teaching-secondary flex items-center justify-center z-10">
-              <item.icon className="w-5 h-5 text-teaching-primary dark:text-teaching-secondary" />
+      {/* Horizontal Spiral Timeline */}
+      <div className="relative max-w-6xl mx-auto">
+        {rows.map((rowItems, rowIndex) => {
+          const isEvenRow = rowIndex % 2 === 0;
+          const orderedItems = isEvenRow ? rowItems : [...rowItems].reverse();
+          
+          return (
+            <div key={rowIndex} className="relative">
+              {/* Row of cards */}
+              <div className={`flex ${isEvenRow ? 'flex-row' : 'flex-row-reverse'} gap-8 mb-4`}>
+                {orderedItems.map((item, itemIndex) => {
+                  const globalIndex = rowIndex * 2 + (isEvenRow ? itemIndex : (rowItems.length - 1 - itemIndex));
+                  
+                  return (
+                    <motion.div
+                      key={globalIndex}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: globalIndex * 0.1, duration: 0.5 }}
+                      className="flex-1 relative"
+                    >
+                      {/* Timeline node */}
+                      <div className="flex items-center justify-center mb-4">
+                        <div className="w-12 h-12 rounded-full bg-white dark:bg-space-dark border-4 border-teaching-primary dark:border-teaching-secondary flex items-center justify-center z-10 shadow-lg">
+                          <item.icon className="w-5 h-5 text-teaching-primary dark:text-teaching-secondary" />
+                        </div>
+                      </div>
+                      
+                      {/* Content card */}
+                      <motion.div
+                        whileHover={{ scale: 1.02, y: -5 }}
+                        className="cosmic-card group h-full"
+                      >
+                        <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary mb-2">
+                          {item.year}
+                        </span>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-teaching-primary dark:text-teaching-secondary mb-2">
+                          {item.organization}
+                        </p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                          {item.description}
+                        </p>
+                        
+                        {/* Background glow effect */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-teaching-primary/5 to-teaching-secondary/5 dark:from-teaching-primary/10 dark:to-teaching-secondary/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+              
+              {/* Connecting line to next row */}
+              {rowIndex < rows.length - 1 && (
+                <div className={`flex ${isEvenRow ? 'justify-end' : 'justify-start'} mb-4`}>
+                  <div className="w-1 h-8 bg-gradient-to-b from-teaching-primary to-teaching-secondary opacity-50"></div>
+                </div>
+              )}
             </div>
-            
-            {/* Content card */}
-            <div className={`w-5/12 ${index % 2 === 0 ? 'pr-16' : 'pl-16'}`}>
-              <motion.div
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="cosmic-card group"
-              >
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary mb-2">
-                  {item.year}
-                </span>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-teaching-primary dark:text-teaching-secondary mb-2">
-                  {item.organization}
-                </p>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
-                  {item.description}
-                </p>
-                
-                {/* Background glow effect - visible in dark mode */}
-                <div className="absolute inset-0 bg-gradient-to-br from-teaching-primary/5 to-teaching-secondary/5 dark:from-teaching-primary/10 dark:to-teaching-secondary/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </motion.div>
-            </div>
-            
-            {/* Empty space on the other side */}
-            <div className="w-5/12"></div>
-          </motion.div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
