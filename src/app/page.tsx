@@ -1,6 +1,7 @@
 // src/app/page.tsx
 import HeroSection from '@/components/home/HeroSection';
 import CosmicTimeline from '@/components/home/CosmicTimeline';
+import SkillsSection from '@/components/home/SkillsSection';
 
 export default function HomePage() {
   return (
@@ -16,6 +17,13 @@ export default function HomePage() {
       <section className="bg-gray-50 dark:bg-space-dark py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CosmicTimeline />
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section className="bg-white dark:bg-space-darker py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SkillsSection />
         </div>
       </section>
     </div>
