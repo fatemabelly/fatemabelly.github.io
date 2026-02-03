@@ -104,7 +104,7 @@ export default function HeroSection() {
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
           >
             <span className="block text-gray-900 dark:text-white">Hello, I&apos;m a</span>
-            <span className="inline bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl whitespace-nowrap">STEM Educator & Data Enthusiast</span>
+            <span className="inline bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl whitespace-nowrap">STEM Educator & Data Explorer</span>
           </motion.h1>
           
           <motion.p
@@ -113,10 +113,10 @@ export default function HeroSection() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0"
           >
-            Inspiring STEM educator who connects the dots between 
-            space exploration and data analysis. My passion lies where 
-            the stars, guiding young minds to discover the universe 
-            through both space experiments and visualizations.
+            Passionate STEM educator with a focus on physics, bridging 
+            scientific inquiry and data-driven discovery. From exploring 
+            the cosmos to analyzing patterns in the universe, I guide 
+            young minds through hands-on experiments and meaningful visualizations.
           </motion.p>
 
           {/* Role badges */}
@@ -127,16 +127,16 @@ export default function HeroSection() {
             className="flex flex-wrap gap-4 mt-6 justify-center lg:justify-start"
           >
             <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400">
+              <span className="text-xl">🔬</span>
+              <span className="font-medium">STEM Educator</span>
+            </div>
+            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
               <span className="text-xl">🚀</span>
               <span className="font-medium">STEM Program Leader</span>
             </div>
-            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-              <span className="text-xl">🎓</span>
-              <span className="font-medium">Educator</span>
-            </div>
             <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
               <span className="text-xl">📊</span>
-              <span className="font-medium">Aspiring Data Explorer</span>
+              <span className="font-medium">Data Explorer</span>
             </div>
           </motion.div>
 
@@ -146,10 +146,10 @@ export default function HeroSection() {
             transition={{ delay: 0.6, duration: 0.8 }}
             className="mt-8 flex flex-wrap justify-center lg:justify-start gap-4"
           >
-            <Link href="/connect" className="cosmic-button bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full">
-              Connect With Me
+            <Link href="#skills" className="cosmic-button bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full">
+              View My Skills
             </Link>
-            <Link href="/work" className="px-6 py-2 rounded-full bg-transparent border border-purple-500 dark:border-purple-400 text-purple-600 dark:text-purple-300 font-medium hover:bg-purple-50 dark:hover:bg-space-darker/30 transition-all duration-300">
+            <Link href="/projects" className="px-6 py-2 rounded-full bg-transparent border border-purple-500 dark:border-purple-400 text-purple-600 dark:text-purple-300 font-medium hover:bg-purple-50 dark:hover:bg-space-darker/30 transition-all duration-300">
               Explore My Work
             </Link>
           </motion.div>

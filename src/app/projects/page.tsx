@@ -6,13 +6,20 @@ interface Project {
   title: string;
   description: string;
   imageUrl: string;
-  category: 'educational' | 'volunteering' | 'simulation';
+  category: 'educational' | 'volunteering' | 'simulation' | 'research';
 }
 
 export default function ProjectsPage() {
     const [selectedProject, setSelectedProject] = useState<string | null>(null);
     
     const projects: Project[] = [
+      {
+        id: 'cheps-research',
+        title: 'STEM Education Research',
+        description: 'Research on STEM teaching methodologies and student engagement at CHEPS, University of Tennessee Chattanooga.',
+        imageUrl: '/images/projects/research.jpg',
+        category: 'research'
+      },
       {
         id: 'kaibot',
         title: 'Robotics Volunteer Project',
