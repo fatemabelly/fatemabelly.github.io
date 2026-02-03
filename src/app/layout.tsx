@@ -9,8 +9,8 @@ import { Providers } from './providers';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Fatema Akter Belly - Physics Educator & STEM Program Leader',
-  description: 'Professional portfolio of Fatema Akter Belly - Physics Educator, STEM Program Leader, and Data Explorer at Challenger STEM Learning Center',
+  title: 'Fatema Akter Belly - STEM Educator & Data Explorer',
+  description: 'Professional portfolio of Fatema Akter Belly - STEM Educator with focus on Physics, Program Leader, and Data Explorer at Challenger STEM Learning Center',
 };
 
 export default function RootLayout({
