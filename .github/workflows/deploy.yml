@@ -30,7 +30,7 @@ jobs:
         # Copy necessary files
         cp -r .next deploy/
         cp -r public deploy/
-        cp package.json package-lock.json next.config.ts tsconfig.json deploy/
+        cp package.json package-lock.json next.config.mjs tsconfig.json deploy/
         
         # Create server.js
         cat << 'EOF' > deploy/server.js
