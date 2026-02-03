@@ -3,10 +3,26 @@
 
 import { motion } from 'framer-motion';
 import React from 'react';
-import { FaGraduationCap, FaChalkboardTeacher, FaUserAstronaut } from 'react-icons/fa';
+import { FaGraduationCap, FaChalkboardTeacher, FaUserAstronaut, FaFlask } from 'react-icons/fa';
 
 // Timeline data based on Fatema's resume
 const timelineData = [
+  {
+    year: 'Jan 2026 - May 2026',
+    title: 'Research Assistant',
+    organization: 'CHEPS, University of Tennessee Chattanooga',
+    description: 'Conducting educational research on STEM teaching methodologies and student engagement',
+    icon: FaFlask,
+    category: 'research'
+  },
+  {
+    year: 'Jan 2026 - May 2026',
+    title: 'Student Teacher',
+    organization: 'Normal Park Museum Magnet School',
+    description: 'Teaching Middle and High School Science with focus on curriculum implementation, lesson planning, and activity design',
+    icon: FaChalkboardTeacher,
+    category: 'experience'
+  },
   {
     year: '2024-Present',
     title: 'Graduate Assistant',
