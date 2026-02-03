@@ -169,10 +169,10 @@ export default function HeroSection() {
             {/* Circular frame */}
             <div className="absolute inset-0 rounded-full border-2 border-teaching-primary/30 dark:border-space-cosmic-blue/50 overflow-hidden">
               <Image
-                src="/images/photos/fatema-profile.jpg"
+                src="/images/photos/rocketry_challenger.jpeg"
                 alt="Fatema Akter Belly"
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 priority
               />
             </div>
