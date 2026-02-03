@@ -9,10 +9,18 @@ import {
   FaStar,
   FaRobot,
   FaAtom,
-  FaGlobe // Replaced FaPlanet with FaGlobe
+  FaGlobe, // Replaced FaPlanet with FaGlobe
+  FaChalkboardTeacher
 } from 'react-icons/fa';
 
 const highlights = [
+  {
+    icon: FaChalkboardTeacher,
+    title: 'Student Teacher - Normal Park',
+    description: 'Teaching Middle and High School Science at Normal Park Museum Magnet School with focus on curriculum implementation and lesson planning',
+    image: '/images/logos/UTC.jpg',
+    featured: true
+  },
   {
     icon: FaRocket,
     title: 'Space Missions',
