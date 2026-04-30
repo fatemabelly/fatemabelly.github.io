@@ -16,8 +16,8 @@ import {
 const highlights = [
   {
     icon: FaChalkboardTeacher,
-    title: 'Student Teacher - Normal Park',
-    description: 'Teaching Middle and High School Science at Normal Park Museum Magnet School with focus on curriculum implementation and lesson planning',
+    title: 'Student Teaching',
+    description: 'Concluded seventh-grade Science student teaching at Normal Park Museum Magnet and continued with Environmental Science and Physics at Red Bank High School.',
     image: '/images/photos/steamagination_3.jpeg',
     featured: true
   },
