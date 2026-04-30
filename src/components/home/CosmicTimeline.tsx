@@ -81,11 +81,12 @@ const timelineData = [
   }
 ];
 
-const itemsPerRow = 4;
+const desktopRowCount = 2;
+const itemsPerRow = Math.ceil(timelineData.length / desktopRowCount);
 const timelineRows = Array.from(
-  { length: Math.ceil(timelineData.length / itemsPerRow) },
+  { length: desktopRowCount },
   (_, rowIndex) => timelineData.slice(rowIndex * itemsPerRow, (rowIndex + 1) * itemsPerRow)
-);
+).filter((rowItems) => rowItems.length > 0);
 
 export default function CosmicTimeline() {
   return (
@@ -106,7 +107,7 @@ export default function CosmicTimeline() {
       </motion.div>
 
       {/* Horizontal Timeline - Desktop (md and larger) */}
-      <div className="hidden md:block relative max-w-6xl mx-auto">
+      <div className="hidden md:block relative max-w-7xl mx-auto">
         {timelineRows.map((rowItems, rowIndex) => {
           const isReversed = rowIndex % 2 === 1;
           const displayedItems = isReversed ? [...rowItems].reverse() : rowItems;
@@ -121,7 +122,10 @@ export default function CosmicTimeline() {
                 <div className={lineClass}></div>
 
                 {/* Timeline entries */}
-                <div className="grid grid-cols-4 gap-4 px-4">
+                <div
+                  className="grid gap-3 px-4"
+                  style={{ gridTemplateColumns: `repeat(${displayedItems.length}, minmax(0, 1fr))` }}
+                >
                   {displayedItems.map((item, index) => (
                     <motion.div
                       key={`row-${rowIndex}-${item.organization}`}
@@ -137,8 +141,8 @@ export default function CosmicTimeline() {
                       </div>
 
                       {/* Year indicator above */}
-                      <div className="mb-10">
-                        <span className="inline-block px-2 py-1 rounded-full text-xs font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary border border-teaching-primary/20">
+                      <div className="mb-10 min-h-[34px] flex items-center">
+                        <span className="inline-flex min-h-[30px] items-center px-2 py-1 rounded-full text-[11px] leading-tight text-center font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary border border-teaching-primary/20">
                           {item.year}
                         </span>
                       </div>
@@ -146,15 +150,15 @@ export default function CosmicTimeline() {
                       {/* Content card below */}
                       <motion.div
                         whileHover={{ scale: 1.03, y: -3 }}
-                        className="cosmic-card group mt-10 h-[150px] w-full border border-teaching-primary/10 dark:border-teaching-secondary/10 shadow-sm hover:shadow-md transition-all duration-300"
+                        className="cosmic-card group mt-10 h-[165px] w-full !p-4 border border-teaching-primary/10 dark:border-teaching-secondary/10 shadow-sm hover:shadow-md transition-all duration-300"
                       >
-                        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
+                        <h3 className="text-[13px] leading-snug font-semibold text-gray-900 dark:text-white mb-1">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-teaching-primary dark:text-teaching-secondary mb-1">
+                        <p className="text-[11px] leading-snug text-teaching-primary dark:text-teaching-secondary mb-1">
                           {item.organization}
                         </p>
-                        <p className="text-xs text-gray-600 dark:text-gray-300">
+                        <p className="text-[11px] leading-snug text-gray-600 dark:text-gray-300">
                           {item.description}
                         </p>
                       </motion.div>
