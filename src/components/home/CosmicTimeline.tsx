@@ -2,8 +2,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import React from 'react';
-import { FaGraduationCap, FaChalkboardTeacher, FaUserAstronaut, FaFlask } from 'react-icons/fa';
 
 // Timeline data based on Fatema's resume
 const timelineData = [
@@ -12,72 +12,81 @@ const timelineData = [
     title: 'Research Assistant',
     organization: 'CHEPS, UTC',
     description: 'Educational research on STEM teaching methodologies',
-    icon: FaFlask,
-    category: 'research'
+    logoSrc: '/images/logos/UTC.jpg',
+    logoAlt: 'University of Tennessee at Chattanooga logo',
+    nodeClassName: 'h-12 w-24 rounded-xl p-1.5',
+    mobileNodeClassName: 'h-10 w-20 rounded-xl p-1.5',
+    logoPanelClass: 'overflow-hidden rounded-lg bg-white p-0.5',
+    logoImageClass: 'h-full w-full object-contain'
   },
   {
     year: 'Mar 2026 - May 2026',
     title: 'Student Teacher',
     organization: 'Red Bank High School',
     description: 'High school Environmental Science and Physics teaching',
-    icon: FaChalkboardTeacher,
-    category: 'experience'
+    logoSrc: '/images/logos/red-bank-high-school.png',
+    logoAlt: 'Red Bank High School logo'
   },
   {
     year: 'Jan 2026 - Mar 2026',
     title: 'Student Teacher',
     organization: 'Normal Park Museum Magnet',
     description: 'Concluded seventh-grade Science student teaching',
-    icon: FaChalkboardTeacher,
-    category: 'experience'
+    logoSrc: '/images/logos/normal-park-museum-magnet.png',
+    logoAlt: 'Normal Park Museum Magnet logo',
+    logoPanelClass: 'bg-[#094770]'
   },
   {
     year: '2024-Present',
     title: 'Graduate Assistant',
     organization: 'Challenger STEM Center, UTC',
     description: 'Program Leader for Space Missions & STEM',
-    icon: FaUserAstronaut,
-    category: 'experience'
+    logoSrc: '/images/logos/challenger.jpg',
+    logoAlt: 'Challenger STEM Learning Center logo'
   },
   {
     year: '2024 - May 2026',
     title: 'Master in Education',
     organization: 'University of Tennessee Chattanooga',
     description: 'Expected May 2026 | GPA: 4.00/4.00',
-    icon: FaGraduationCap,
-    category: 'education'
+    logoSrc: '/images/logos/UTC.jpg',
+    logoAlt: 'University of Tennessee at Chattanooga logo',
+    nodeClassName: 'h-12 w-24 rounded-xl p-1.5',
+    mobileNodeClassName: 'h-10 w-20 rounded-xl p-1.5',
+    logoPanelClass: 'overflow-hidden rounded-lg bg-white p-0.5',
+    logoImageClass: 'h-full w-full object-contain'
   },
   {
     year: 'Jan - Sep 2025',
     title: 'Vice President',
     organization: 'Royal Bengal Student Association',
     description: 'Led student welfare initiatives',
-    icon: FaUserAstronaut,
-    category: 'leadership'
+    logoSrc: '/images/logos/royal-bengal-student-association.svg',
+    logoAlt: 'Royal Bengal Student Association badge'
   },
   {
     year: '2022',
     title: 'Teaching Practice',
     organization: 'Kamrunnesa Govt. Girls High School',
     description: 'Taught Physics, Math & Science',
-    icon: FaChalkboardTeacher,
-    category: 'experience'
+    logoSrc: '/images/logos/kamrunnesa-govt-girls-high-school.svg',
+    logoAlt: 'Kamrunnesa Govt. Girls High School badge'
   },
   {
     year: '2022',
     title: 'Bachelor of Education',
     organization: 'Govt. Teachers\' Training College',
     description: 'Major: Mathematics & Physics',
-    icon: FaGraduationCap,
-    category: 'education'
+    logoSrc: '/images/logos/teachers-training-college-dhaka.png',
+    logoAlt: 'Government Teachers Training College Dhaka logo'
   },
   {
     year: '2018',
     title: 'BSc. in Physics',
     organization: 'University of Dhaka',
     description: 'GPA: 3.22/4.00',
-    icon: FaGraduationCap,
-    category: 'education'
+    logoSrc: '/images/logos/university-of-dhaka.png',
+    logoAlt: 'University of Dhaka logo'
   }
 ];
 
@@ -136,12 +145,24 @@ export default function CosmicTimeline() {
                       className="relative flex flex-col items-center px-2"
                     >
                       {/* Timeline node */}
-                      <div className="absolute top-16 transform -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-space-dark border-4 border-teaching-primary dark:border-teaching-accent shadow-lg flex items-center justify-center z-10">
-                        <item.icon className="w-4 h-4 text-teaching-primary dark:text-teaching-secondary" />
+                      <div
+                        className={`absolute top-16 z-10 flex -translate-y-1/2 items-center justify-center border-2 border-teaching-primary/20 bg-white shadow-lg dark:border-teaching-secondary/20 ${
+                          item.nodeClassName ?? 'h-12 w-14 rounded-2xl p-2'
+                        }`}
+                      >
+                        <div className={`flex h-full w-full items-center justify-center rounded-xl p-1 ${item.logoPanelClass ?? ''}`}>
+                          <Image
+                            src={item.logoSrc}
+                            alt={item.logoAlt}
+                            width={64}
+                            height={40}
+                            className={item.logoImageClass ?? 'max-h-8 w-auto object-contain'}
+                          />
+                        </div>
                       </div>
 
                       {/* Year indicator above */}
-                      <div className="mb-10 min-h-[34px] flex items-center">
+                      <div className="mb-12 min-h-[34px] flex items-center">
                         <span className="inline-flex min-h-[30px] items-center px-2 py-1 rounded-full text-[11px] leading-tight text-center font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary border border-teaching-primary/20">
                           {item.year}
                         </span>
@@ -150,13 +171,13 @@ export default function CosmicTimeline() {
                       {/* Content card below */}
                       <motion.div
                         whileHover={{ scale: 1.03, y: -3 }}
-                        className="cosmic-card group mt-10 h-[165px] w-full !p-4 border border-teaching-primary/10 dark:border-teaching-secondary/10 shadow-sm hover:shadow-md transition-all duration-300"
+                        className="cosmic-card group mt-10 h-[165px] w-full border border-teaching-primary/10 !p-4 shadow-sm transition-all duration-300 hover:shadow-md dark:border-teaching-secondary/10"
                       >
-                        <h3 className="text-[13px] leading-snug font-semibold text-gray-900 dark:text-white mb-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11px] leading-snug text-teaching-primary dark:text-teaching-secondary mb-1">
+                        <h3 className="mb-2 text-[12px] leading-snug font-semibold text-gray-900 dark:text-white">
                           {item.organization}
+                        </h3>
+                        <p className="mb-1 text-[11px] font-medium leading-snug text-teaching-primary dark:text-teaching-secondary">
+                          {item.title}
                         </p>
                         <p className="text-[11px] leading-snug text-gray-600 dark:text-gray-300">
                           {item.description}
@@ -190,8 +211,20 @@ export default function CosmicTimeline() {
             transition={{ delay: index * 0.1, duration: 0.5 }}
             className="relative flex items-start mb-6 pl-12"
           >
-            <div className="absolute left-4 top-4 transform -translate-x-1/2 w-10 h-10 rounded-full bg-white dark:bg-space-dark border-4 border-teaching-primary dark:border-teaching-accent shadow-lg flex items-center justify-center z-10">
-              <item.icon className="w-4 h-4 text-teaching-primary dark:text-teaching-secondary" />
+            <div
+              className={`absolute left-4 top-4 z-10 flex -translate-x-1/2 items-center justify-center border-2 border-teaching-primary/20 bg-white shadow-lg dark:border-teaching-secondary/20 ${
+                item.mobileNodeClassName ?? 'h-11 w-11 rounded-xl p-1.5'
+              }`}
+            >
+              <div className={`flex h-full w-full items-center justify-center rounded-lg p-1 ${item.logoPanelClass ?? ''}`}>
+                <Image
+                  src={item.logoSrc}
+                  alt={item.logoAlt}
+                  width={40}
+                  height={40}
+                  className={item.logoImageClass ?? 'max-h-8 w-auto object-contain'}
+                />
+              </div>
             </div>
             
             <motion.div
@@ -202,10 +235,10 @@ export default function CosmicTimeline() {
                 {item.year}
               </span>
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
-                {item.title}
+                {item.organization}
               </h3>
               <p className="text-xs text-teaching-primary dark:text-teaching-secondary mb-1">
-                {item.organization}
+                {item.title}
               </p>
               <p className="text-xs text-gray-600 dark:text-gray-300">
                 {item.description}
