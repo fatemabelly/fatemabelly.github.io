@@ -171,12 +171,12 @@ export default function CosmicTimeline() {
                       {/* Content card below */}
                       <motion.div
                         whileHover={{ scale: 1.03, y: -3 }}
-                        className="cosmic-card group mt-10 h-[165px] w-full border border-teaching-primary/10 !p-4 shadow-sm transition-all duration-300 hover:shadow-md dark:border-teaching-secondary/10"
+                        className="cosmic-card group mt-10 w-full border border-teaching-primary/10 !p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md dark:border-teaching-secondary/10"
                       >
                         <h3 className="mb-2 text-[12px] leading-snug font-semibold text-gray-900 dark:text-white">
                           {item.organization}
                         </h3>
-                        <p className="mb-1 text-[11px] font-medium leading-snug text-teaching-primary dark:text-teaching-secondary">
+                        <p className="mb-1 text-[11px] font-semibold leading-snug text-teaching-primary dark:text-teaching-secondary">
                           {item.title}
                         </p>
                         <p className="text-[11px] leading-snug text-gray-600 dark:text-gray-300">
@@ -229,15 +229,15 @@ export default function CosmicTimeline() {
             
             <motion.div
               whileHover={{ scale: 1.02, x: 3 }}
-              className="cosmic-card group w-full border border-teaching-primary/10 shadow-sm"
+              className="cosmic-card group w-full border border-teaching-primary/10 text-center shadow-sm"
             >
-              <span className="inline-block px-2 py-1 rounded-full text-xs font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary mb-2">
+              <span className="mb-2 inline-block px-2 py-1 rounded-full text-xs font-medium bg-teaching-primary/10 text-teaching-primary dark:bg-teaching-primary/20 dark:text-teaching-secondary">
                 {item.year}
               </span>
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
                 {item.organization}
               </h3>
-              <p className="text-xs text-teaching-primary dark:text-teaching-secondary mb-1">
+              <p className="mb-1 text-xs font-semibold text-teaching-primary dark:text-teaching-secondary">
                 {item.title}
               </p>
               <p className="text-xs text-gray-600 dark:text-gray-300">
