@@ -17,7 +17,7 @@ const projects: Project[] = [
   {
     id: 'cheps-research',
     title: 'STEM Education Research',
-    description: 'Research on STEM teaching methodologies and student engagement at CHEPS, University of Tennessee Chattanooga.',
+    description: 'Research on STEM teaching methodologies, high school science instruction, and student engagement at CHEPS, University of Tennessee Chattanooga.',
     imageUrl: '/images/photos/steamagination.jpeg',
     category: 'research'
   },
@@ -73,8 +73,8 @@ export default function ProjectsSection() {
           Projects & Activities
         </h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          Exploring the universe through interactive educational projects, 
-          volunteering initiatives, and innovative teaching methods.
+          Exploring the universe through interactive educational projects,
+          volunteering initiatives, and licensed classroom teaching practice.
         </p>
       </motion.div>
       

@@ -35,7 +35,6 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 dark:text-space-cosmic-blue">Contact</h3>
             <p className="text-gray-600 dark:text-gray-400">Email: akter.fatema.sb@gmail.com</p>
-            <p className="text-gray-600 dark:text-gray-400">UTC: fcf616@mocs.utc.edu</p>
             <div className="flex space-x-4 mt-4">
               <a 
                 href="mailto:akter.fatema.sb@gmail.com" 
@@ -61,7 +60,7 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 dark:text-space-cosmic-blue">About</h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Educator and STEM Program Leader at the Challenger STEM Learning Center, specializing in space education and interactive learning experiences.
+              Licensed high school teacher and STEM Program Leader at the Challenger STEM Learning Center, specializing in physics, space education, and interactive learning experiences.
             </p>
           </div>
         </div>

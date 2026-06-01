@@ -28,6 +28,8 @@ const skillCategories: SkillCategory[] = [
     title: 'Teaching Skills',
     icon: FaChalkboardTeacher,
     skills: [
+      'Licensed High School Teaching',
+      'High School Science & Physics Instruction',
       'STEM Curriculum Development',
       'Classroom Management',
       'Student Assessment',
@@ -55,7 +57,7 @@ export default function SkillsSection() {
       >
         <h2 className="space-title text-3xl font-bold mb-4">Skills & Expertise</h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          A combination of technical proficiency, teaching expertise, and multilingual abilities.
+          A combination of licensed high school teaching, technical proficiency, and multilingual abilities.
         </p>
       </motion.div>
 

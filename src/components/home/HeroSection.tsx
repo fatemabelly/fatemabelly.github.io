@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
-import { FaRocket } from 'react-icons/fa';
+import { FaRocket, FaShieldAlt } from 'react-icons/fa';
 
 // Floating space elements
 const SpaceElements = () => {
@@ -104,7 +104,7 @@ export default function HeroSection() {
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
           >
             <span className="block text-gray-900 dark:text-white">Hello, I&apos;m a</span>
-            <span className="block max-w-full bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl leading-tight whitespace-normal">STEM Educator & Data Explorer</span>
+            <span className="block max-w-full bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl leading-tight whitespace-normal">Licensed High School Teacher & Data Explorer</span>
           </motion.h1>
           
           <motion.p
@@ -113,10 +113,10 @@ export default function HeroSection() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0"
           >
-            Passionate STEM educator with a focus on physics, bridging 
-            scientific inquiry and data-driven discovery. From exploring 
-            the cosmos to analyzing patterns in the universe, I guide 
-            young minds through hands-on experiments and meaningful visualizations.
+            With a physics foundation and high school classroom experience, I
+            turn scientific questions into hands-on investigations, immersive
+            space missions, and clear visualizations that help students see the
+            patterns shaping our world and universe.
           </motion.p>
 
           {/* Role badges */}
@@ -127,8 +127,8 @@ export default function HeroSection() {
             className="flex flex-wrap gap-4 mt-6 justify-center lg:justify-start"
           >
             <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400">
-              <span className="text-xl">🔬</span>
-              <span className="font-medium">STEM Educator</span>
+              <FaShieldAlt className="w-5 h-5" aria-hidden="true" />
+              <span className="font-medium">Licensed High School Teacher</span>
             </div>
             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
               <span className="text-xl">🚀</span>
@@ -173,6 +173,7 @@ export default function HeroSection() {
                 alt="Fatema Akter Belly"
                 fill
                 className="object-cover object-top"
+                sizes="(max-width: 768px) 256px, 320px"
                 priority
               />
             </div>

@@ -11,7 +11,7 @@ const timelineData = [
     year: '2024 - May 2026',
     title: 'Master in Education',
     organization: 'University of Tennessee Chattanooga',
-    description: 'Expected May 2026 | GPA: 4.00/4.00',
+    description: 'Completed May 2026 | GPA: 4.00/4.00 | Licensed High School Teacher',
     icon: FaGraduationCap,
     category: 'education'
   },

@@ -16,8 +16,8 @@ import {
 const highlights = [
   {
     icon: FaChalkboardTeacher,
-    title: 'Student Teaching',
-    description: 'Concluded seventh-grade Science student teaching at Normal Park Museum Magnet and continued with Environmental Science and Physics at Red Bank High School.',
+    title: 'Licensed High School Teaching',
+    description: 'Licensed high school teacher with Environmental Science and Physics classroom experience at Red Bank High School.',
     image: '/images/photos/steamagination_3.jpeg',
     featured: true
   },
@@ -48,7 +48,7 @@ const highlights = [
   {
     icon: FaAtom,
     title: 'Physics Education',
-    description: 'Teaching physics concepts through hands-on experiments and theoretical instruction',
+    description: 'Teaching high school physics concepts through hands-on experiments, scientific modeling, and theoretical instruction',
     image: '/images/photos/steamagination_4.jpeg'
   },
   {
@@ -73,8 +73,9 @@ export default function TeachingHighlights() {
           Teaching Specialties
         </h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          Creating immersive learning experiences that inspire curiosity and 
-          scientific discovery in the next generation of explorers.
+          Creating licensed, standards-aligned STEM learning experiences that
+          inspire curiosity and scientific discovery in the next generation of
+          explorers.
         </p>
       </motion.div>
 
