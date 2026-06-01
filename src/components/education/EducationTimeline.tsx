@@ -8,7 +8,7 @@ import { FaGraduationCap, FaChalkboardTeacher } from 'react-icons/fa';
 // Timeline data based on Fatema's resume
 const timelineData = [
   {
-    year: '2024 - May 2026',
+    year: 'Aug 2024 - May 2026',
     title: 'Master in Education',
     organization: 'University of Tennessee Chattanooga',
     description: 'Completed May 2026 | GPA: 4.00/4.00 | Licensed High School Teacher',

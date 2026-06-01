@@ -37,7 +37,7 @@ const timelineData = [
     logoPanelClass: 'bg-[#094770]'
   },
   {
-    year: '2024-Present',
+    year: 'Aug 2024 - Dec 2025',
     title: 'Graduate Assistant',
     organization: 'Challenger STEM Center, UTC',
     description: 'Program Leader for Space Missions & STEM',
@@ -45,7 +45,7 @@ const timelineData = [
     logoAlt: 'Challenger STEM Learning Center logo'
   },
   {
-    year: '2024 - May 2026',
+    year: 'Aug 2024 - May 2026',
     title: 'Master in Education',
     organization: 'University of Tennessee Chattanooga',
     description: 'Completed May 2026 | GPA: 4.00/4.00 | High school teaching licensure',
