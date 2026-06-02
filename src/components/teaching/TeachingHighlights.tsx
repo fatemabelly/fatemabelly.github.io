@@ -16,8 +16,8 @@ import {
 const highlights = [
   {
     icon: FaChalkboardTeacher,
-    title: 'Licensed High School Teaching',
-    description: 'Licensed high school teacher with Environmental Science and Physics classroom experience at Red Bank High School.',
+    title: 'Student Teaching',
+    description: 'Completed seventh-grade Science student teaching at Normal Park Museum Magnet and Environmental Science and Physics student teaching at Red Bank High School.',
     image: '/images/photos/steamagination_3.jpeg',
     featured: true
   },

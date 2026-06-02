@@ -21,9 +21,9 @@ const timelineData = [
   },
   {
     year: 'Mar 2026 - May 2026',
-    title: 'Licensed High School Teacher',
+    title: 'Student Teacher',
     organization: 'Red Bank High School',
-    description: 'Licensed high school Environmental Science and Physics teaching',
+    description: 'Environmental Science and Physics student teaching',
     logoSrc: '/images/logos/red-bank-high-school.png',
     logoAlt: 'Red Bank High School logo'
   },
