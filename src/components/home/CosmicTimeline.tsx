@@ -8,18 +8,6 @@ import React from 'react';
 // Timeline data based on Fatema's resume
 const timelineData = [
   {
-    year: 'Jan 2026 - May 2026',
-    title: 'Research Assistant',
-    organization: 'CHEPS, UTC',
-    description: 'Research on STEM methods and high school science instruction',
-    logoSrc: '/images/logos/UTC.jpg',
-    logoAlt: 'University of Tennessee at Chattanooga logo',
-    nodeClassName: 'h-12 w-24 rounded-xl p-1.5',
-    mobileNodeClassName: 'h-10 w-20 rounded-xl p-1.5',
-    logoPanelClass: 'overflow-hidden rounded-lg bg-white p-0.5',
-    logoImageClass: 'h-full w-full object-contain'
-  },
-  {
     year: 'Mar 2026 - May 2026',
     title: 'Student Teacher',
     organization: 'Red Bank High School',
@@ -37,10 +25,10 @@ const timelineData = [
     logoPanelClass: 'bg-[#094770]'
   },
   {
-    year: 'Aug 2024 - Dec 2025',
+    year: 'Aug 2024 - May 2026',
     title: 'Graduate Assistant',
-    organization: 'Challenger STEM Center, UTC',
-    description: 'Program Leader for Space Missions & STEM',
+    organization: 'Challenger STEM Learning Center',
+    description: 'Program Leader for space missions, STEM learning, and education research',
     logoSrc: '/images/logos/challenger.jpg',
     logoAlt: 'Challenger STEM Learning Center logo'
   },

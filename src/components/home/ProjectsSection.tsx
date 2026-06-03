@@ -15,9 +15,9 @@ interface Project {
 
 const projects: Project[] = [
   {
-    id: 'cheps-research',
+    id: 'stem-education-research',
     title: 'STEM Education Research',
-    description: 'Research on STEM teaching methodologies, high school science instruction, and student engagement at CHEPS, University of Tennessee Chattanooga.',
+    description: 'Research on STEM teaching methodologies, high school science instruction, and student engagement through Challenger STEM Learning Center programming.',
     imageUrl: '/images/photos/steamagination.jpeg',
     category: 'research'
   },
