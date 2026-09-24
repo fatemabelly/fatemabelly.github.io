@@ -104,7 +104,7 @@ export default function HeroSection() {
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
           >
             <span className="block text-gray-900 dark:text-white">Hello, I&apos;m a</span>
-            <span className="block max-w-full bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl leading-tight whitespace-normal">Licensed High School Teacher & Data Explorer</span>
+            <span className="block max-w-full bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent text-3xl md:text-4xl lg:text-5xl leading-tight whitespace-normal">Science Teacher & Data Explorer</span>
           </motion.h1>
           
           <motion.p
@@ -113,7 +113,8 @@ export default function HeroSection() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0"
           >
-            With a physics foundation and high school classroom experience, I
+            Since August 2026, I have taught science at Loftis Middle School in
+            Hamilton County Schools. With a physics foundation and classroom experience, I
             turn scientific questions into hands-on investigations, immersive
             space missions, and clear visualizations that help students see the
             patterns shaping our world and universe.

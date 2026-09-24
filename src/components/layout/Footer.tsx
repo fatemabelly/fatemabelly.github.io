@@ -60,7 +60,7 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 dark:text-space-cosmic-blue">About</h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Licensed high school teacher and STEM Program Leader at the Challenger STEM Learning Center, specializing in physics, space education, and interactive learning experiences.
+              Science Teacher at Loftis Middle School, Hamilton County Schools, since August 2026, with experience in physics, space education, and Challenger Learning Center programming.
             </p>
           </div>
         </div>

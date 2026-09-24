@@ -5,8 +5,24 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import React from 'react';
 
-// Timeline data based on Fatema's resume
+// Fatema's education and professional experience
 const timelineData = [
+  {
+    year: 'Aug 2026 - Present',
+    title: 'Science Teacher',
+    organization: 'Loftis Middle School',
+    description: 'Teaching science at Hamilton County Schools',
+    logoSrc: '/images/icons/science-teaching.svg',
+    logoAlt: 'Science teaching icon'
+  },
+  {
+    year: 'Jul 2026',
+    title: 'Summer Camp',
+    organization: 'Challenger Learning Center',
+    description: 'Summer camp experience at Challenger Learning Center',
+    logoSrc: '/images/logos/challenger.jpg',
+    logoAlt: 'Challenger Learning Center logo'
+  },
   {
     year: 'Mar 2026 - May 2026',
     title: 'Student Teacher',
