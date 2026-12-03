@@ -5,9 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "node server.js",
-    "lint": "next lint",
-    "test-deploy": "npm run build && mkdir -p test-deploy && cp -r .next/standalone/* test-deploy/ && cp -r .next/static test-deploy/.next/ && cp -r public test-deploy/"
+    "lint": "next lint"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
