@@ -113,7 +113,7 @@ export default function HeroSection() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mt-6 max-w-2xl mx-auto lg:mx-0"
           >
-            Since August 2026, I have taught science at Loftis Middle School in
+            I am currently teaching science at Loftis Middle School in
             Hamilton County Schools. With a physics foundation and classroom experience, I
             turn scientific questions into hands-on investigations, immersive
             space missions, and clear visualizations that help students see the
