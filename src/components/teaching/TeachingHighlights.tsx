@@ -74,7 +74,7 @@ export default function TeachingHighlights() {
         </h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
           Teaching science at Loftis Middle School in Hamilton County Schools since
-          August 2026, with summer camp experience at Challenger Learning Center
+          August 2026, with summer camp instruction at Challenger STEM Learning Center
           in July 2026. Creating standards-aligned STEM learning experiences that
           inspire curiosity and scientific discovery in the next generation of
           explorers.

@@ -17,7 +17,7 @@ const projects: Project[] = [
   {
     id: 'stem-education-research',
     title: 'STEM Education Research',
-    description: 'Research on STEM teaching methodologies, high school science instruction, and student engagement through Challenger STEM Learning Center programming.',
+    description: 'Graduate research in the UTC Education Department on behavior support in classrooms and STEM learning supports for students with disabilities.',
     imageUrl: '/images/photos/steamagination.jpeg',
     category: 'research'
   },

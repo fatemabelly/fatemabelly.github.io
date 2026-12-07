@@ -10,18 +10,10 @@ const timelineData = [
   {
     year: 'Aug 2026 - Present',
     title: 'Science Teacher',
-    organization: 'Loftis Middle School',
-    description: 'Teaching science at Hamilton County Schools',
-    logoSrc: '/images/icons/science-teaching.svg',
-    logoAlt: 'Science teaching icon'
-  },
-  {
-    year: 'Jul 2026',
-    title: 'Summer Camp',
-    organization: 'Challenger Learning Center',
-    description: 'Summer camp experience at Challenger Learning Center',
-    logoSrc: '/images/logos/challenger.jpg',
-    logoAlt: 'Challenger Learning Center logo'
+    organization: 'Hamilton County Schools (Loftis Middle School)',
+    description: '6th grade science with hands-on, inquiry-based labs',
+    logoSrc: '/images/logos/loftis-middle-school.png',
+    logoAlt: 'Loftis Middle School logo'
   },
   {
     year: 'Mar 2026 - May 2026',
@@ -30,6 +22,18 @@ const timelineData = [
     description: 'Environmental Science and Physics student teaching',
     logoSrc: '/images/logos/red-bank-high-school.png',
     logoAlt: 'Red Bank High School logo'
+  },
+  {
+    year: 'Jan 2026 - May 2026',
+    title: 'Graduate Research Assistant',
+    organization: 'UTC Education Department',
+    description: 'Behavior support research and STEM education manuscripts',
+    logoSrc: '/images/logos/UTC.jpg',
+    logoAlt: 'University of Tennessee at Chattanooga logo',
+    nodeClassName: 'h-12 w-24 rounded-xl p-1.5',
+    mobileNodeClassName: 'h-10 w-20 rounded-xl p-1.5',
+    logoPanelClass: 'overflow-hidden rounded-lg bg-white p-0.5',
+    logoImageClass: 'h-full w-full object-contain'
   },
   {
     year: 'Jan 2026 - Mar 2026',
@@ -41,10 +45,10 @@ const timelineData = [
     logoPanelClass: 'bg-[#094770]'
   },
   {
-    year: 'Aug 2024 - May 2026',
-    title: 'Graduate Assistant',
+    year: 'Aug 2024 - Dec 2025',
+    title: 'Graduate Teaching Assistant',
     organization: 'Challenger STEM Learning Center',
-    description: 'Program Leader for space missions, STEM learning, and education research',
+    description: 'Program Leader for space missions and STEM learning; summer camp instructor (Jul 2026)',
     logoSrc: '/images/logos/challenger.jpg',
     logoAlt: 'Challenger STEM Learning Center logo'
   },
